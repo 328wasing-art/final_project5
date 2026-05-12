@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>final_project</title>
+  <style>
+    body { margin:0; background:#000; text-align:center; }
+    .container {
+      position: relative;
+      width: 1280px;
+      margin: 50px auto;
+      cursor: pointer;
+    }
+    img {
+      width: 100%;
+      display: block;
+    }
+    #gif2 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="container">
+    <img id="gif1" src="loop2.gif" alt="گیف اول">
+    <img id="gif2" src="spot4.gif" alt="گیف دوم">
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+    const gif2 = document.getElementById('gif2');
+    
+    let timeoutId = null;
+    let isGif2Playing = false;
+    const durationOfGif2 = 9200;   // ← مدت گیف دوم را دقیق تنظیم کن
+
+    function forceRestartGif2() {
+      // روش خیلی قوی برای جلوگیری از کشینگ در هاست
+      const baseSrc = "spot4.gif";
+      gif2.src = "";                    // اول خالی کن
+      setTimeout(() => {
+        gif2.src = baseSrc + "?v=" + Date.now();
+      }, 10);
+    }
+
+    container.addEventListener('click', () => {
+      if (isGif2Playing) return;
+
+      isGif2Playing = true;
+
+      forceRestartGif2();
+
+      gif2.style.opacity = 1;
+      gif2.style.pointerEvents = 'auto';
+
+      timeoutId = setTimeout(() => {
+        gif2.style.opacity = 0;
+        gif2.style.pointerEvents = 'none';
+        isGif2Playing = false;
+      }, durationOfGif2);
+    });
+  </script>
+
+</body>
+</html>
